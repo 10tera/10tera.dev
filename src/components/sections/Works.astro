@@ -1,14 +1,162 @@
 ---
 import Section from "@/components/Section.astro";
+
+interface Work {
+  title: string;
+  category: string;
+  description: string;
+  stack: string[];
+  url?: string;
+}
+
+const works: Work[] = [
+  {
+    title: "イベントDXシステム",
+    category: "個人受託 / イベントスペース運営会社",
+    description:
+      "要件定義からフロントエンド・バックエンド・インフラまで、一人で設計・開発。決済、認証・認可、監査ログにも対応。",
+    stack: ["Next.js", "Hono", "TypeScript", "PostgreSQL", "Cloudflare"],
+  },
+  {
+    title: "E-Sports チーム公式サイト",
+    category: "個人受託 / 株式会社UNLIMIT",
+    description:
+      "開発と、サイト構成などのデザインを担当。CMS の構築、アニメーション、さまざまなデバイスでの表示に対応。",
+    stack: ["Next.js", "TypeScript", "Panda CSS", "microCMS"],
+    url: "https://unlimit.games/",
+  },
+  {
+    title: "キャンペーンシステム",
+    category: "個人受託 / 広告代理店",
+    description: "設計から開発まで一人で担当。",
+    stack: ["React", "TypeScript", "Express", "MySQL"],
+  },
+  {
+    title: "10tera.dev",
+    category: "個人開発",
+    description:
+      "このサイト。トップの粒子の絵は、ビルド時に固定のシード値から生成しています。",
+    stack: ["Astro", "TypeScript"],
+  },
+];
 ---
 
 <Section id="works" no="01" title="Works">
-  <p class="empty">準備中です。</p>
+  <ul class="works">
+    {works.map((work, index) => (
+      <li class="work">
+        <span class="no">{String(index + 1).padStart(2, "0")}</span>
+        <div class="work-body">
+          <p class="category">{work.category}</p>
+          <h3 class="work-title">
+            {work.url ? (
+              <a
+                href={work.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="work-link"
+              >
+                {work.title}
+                <span class="external" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            ) : (
+              work.title
+            )}
+          </h3>
+          <p class="description">{work.description}</p>
+          <ul class="stack" aria-label="使用技術">
+            {work.stack.map((tech) => (
+              <li>{tech}</li>
+            ))}
+          </ul>
+        </div>
+      </li>
+    ))}
+  </ul>
 </Section>
 
 <style>
-  .empty {
-    font-size: 16px;
+  .works {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .work {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 4px 16px;
+    padding-block: 24px;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .work:first-child {
+    padding-top: 0;
+  }
+
+  .no {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    padding-top: 4px;
+  }
+
+  .work-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .category {
+    font-family: var(--font-mono);
+    font-size: 12px;
     color: var(--muted);
+  }
+
+  .work-title {
+    font-family: var(--font-serif);
+    font-size: clamp(20px, 2.4vw, 24px);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .work-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .external {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .work-link:hover .external {
+    color: var(--accent);
+  }
+
+  .description {
+    max-width: 640px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--ink-soft);
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 560px) {
+    .work {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>
