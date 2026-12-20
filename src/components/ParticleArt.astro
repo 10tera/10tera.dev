@@ -1,0 +1,52 @@
+---
+/**
+ * 粒子で描く抽象画。配置はビルド時に固定のシード値から計算するので、
+ * 毎回同じ絵になり、クライアント側の JavaScript も不要。
+ */
+import { generateParticles } from "@/lib/particles";
+
+const SIZE = 620;
+const dots = generateParticles({ size: SIZE });
+---
+
+<svg
+  class="particle-art"
+  viewBox={`0 0 ${SIZE} ${SIZE}`}
+  aria-hidden="true"
+  focusable="false"
+>
+  {dots.map((dot) => (
+    <circle
+      class={dot.tone}
+      cx={dot.x.toFixed(1)}
+      cy={dot.y.toFixed(1)}
+      r={dot.r.toFixed(2)}
+      opacity={dot.opacity.toFixed(2)}
+    />
+  ))}
+</svg>
+
+<style>
+  .particle-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .ink {
+    fill: var(--ink);
+  }
+
+  .accent {
+    fill: var(--accent);
+  }
+
+  .rust {
+    fill: var(--rust);
+  }
+
+  .ochre {
+    fill: var(--ochre);
+  }
+</style>

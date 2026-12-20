@@ -1,0 +1,186 @@
+---
+import Section from "@/components/Section.astro";
+
+interface TimelineItem {
+  period: string;
+  title: string;
+  place?: string;
+  projects?: string[];
+}
+
+const timeline: TimelineItem[] = [
+  {
+    period: "2025.12 —",
+    title: "アクセンチュア株式会社",
+    place: "プロダクトエンジニア",
+    projects: [
+      "製造業向け サプライチェーン管理システム開発",
+      "大規模ECサイトの障害対応",
+      "モバイルアプリ開発案件",
+    ],
+  },
+  {
+    period: "2024.01 — 2025.12",
+    title: "株式会社ゆめみ",
+    place: "プロダクトエンジニア",
+    projects: [
+      "製造業向け サプライチェーン管理システム開発",
+      "社内求人システム開発",
+      "化学メーカー向け プロトタイプ開発（2件）",
+    ],
+  },
+  {
+    period: "2024.02",
+    title:
+      "Real-time cost updates and route optimization for routing algorithms using preprocessing",
+    place: "卒業研究 / National Institute of Technology, Gifu College",
+  },
+  {
+    period: "2019.04 — 2024.03",
+    title: "工学系 準学士",
+    place: "National Institute of Technology, Gifu College",
+  },
+];
+---
+
+<Section id="about" no="03" title="About">
+  <div class="about">
+    <p class="profile">
+      Tanimura Yuto。ハンドルネームは 10tera で、由来は
+      10TB（10×10<sup>12</sup>）です。高専で工学系を学んだあと、プログラミングの道に進みました。
+    </p>
+    <ol class="timeline">
+      {timeline.map((item) => (
+        <li class="timeline-item">
+          <span class="period">{item.period}</span>
+          <div class="timeline-body">
+            <h3 class="timeline-title">{item.title}</h3>
+            {item.place && <p class="place">{item.place}</p>}
+            {item.projects && (
+              <details class="detail">
+                <summary class="detail-toggle">
+                  <span class="arrow" aria-hidden="true">
+                    →
+                  </span>
+                  やったこと
+                </summary>
+                <ul class="projects">
+                  {item.projects.map((project) => (
+                    <li>{project}</li>
+                  ))}
+                </ul>
+              </details>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Section>
+
+<style>
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .profile {
+    max-width: 640px;
+    font-size: 16px;
+    line-height: 2;
+    color: var(--ink-soft);
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 168px minmax(0, 1fr);
+    gap: 4px 24px;
+    padding-block: 20px;
+    border-bottom: 1px dashed var(--line);
+  }
+
+  .timeline-item:first-child {
+    padding-top: 0;
+  }
+
+  .period {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--muted);
+    padding-top: 2px;
+  }
+
+  .timeline-title {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  .place {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .detail {
+    margin-top: 8px;
+  }
+
+  .detail-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .detail-toggle::-webkit-details-marker {
+    display: none;
+  }
+
+  .detail-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  .arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+  }
+
+  .detail[open] .arrow {
+    transform: rotate(90deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arrow {
+      transition: none;
+    }
+  }
+
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 2px 0 4px 16px;
+    border-left: 1px solid var(--line);
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 560px) {
+    .timeline-item {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

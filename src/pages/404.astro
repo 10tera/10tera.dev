@@ -1,0 +1,95 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import ParticleArt from "@/components/ParticleArt.astro";
+---
+
+<Layout title="ページが見つかりません — 10tera" noindex>
+  <SiteHeader />
+  <main class="container not-found">
+    <div class="intro">
+      <p class="code">404 — Not Found</p>
+      <h1 class="title">
+        ページが
+        <br />
+        見つかりません。
+      </h1>
+      <p class="lead">
+        お探しのページは、移動したか削除された可能性があります。
+      </p>
+      <a href="/" class="back">
+        ← トップへ戻る
+      </a>
+    </div>
+    <div class="art">
+      <ParticleArt />
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .not-found {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+    min-height: calc(100svh - 120px);
+    padding-block: 24px 64px;
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .code {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+
+  .title {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.25;
+  }
+
+  .lead {
+    font-size: 16px;
+    color: var(--ink-soft);
+  }
+
+  .back {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    border-bottom: 1px solid currentColor;
+  }
+
+  .art {
+    justify-self: end;
+    width: 100%;
+    max-width: 520px;
+    opacity: 0.85;
+  }
+
+  @media (max-width: 960px) {
+    .not-found {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: auto;
+      gap: 16px;
+    }
+
+    .art {
+      order: -1;
+      justify-self: center;
+      max-width: 400px;
+    }
+  }
+</style>

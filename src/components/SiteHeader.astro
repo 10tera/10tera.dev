@@ -1,0 +1,55 @@
+---
+const navItems = [
+  { href: "/#about", label: "About" },
+  { href: "/#skills", label: "Skills" },
+  { href: "/#works", label: "Works" },
+  { href: "/#articles", label: "Writing & Talks" },
+  { href: "/#links", label: "Links" },
+];
+---
+
+<header class="container header">
+  <a href="/" class="logo">
+    10tera
+  </a>
+  <nav aria-label="メイン">
+    <ul class="nav">
+      {navItems.map((item) => (
+        <li>
+          <a href={item.href}>{item.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    padding-block: 32px;
+  }
+
+  .logo {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px clamp(16px, 3vw, 36px);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+  }
+
+  .nav a {
+    display: inline-block;
+    padding-block: 8px;
+  }
+</style>

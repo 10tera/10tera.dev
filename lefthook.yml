@@ -1,14 +1,14 @@
 pre-commit:
   parallel: true
   commands:
-    eslint:
-      glob: "*.{js,ts,jsx,tsx,astro}"
-      run: pnpm check:eslint
-    prettier:
-      glob: "*.{js,ts,jsx,tsx,astro}"
-      run: pnpm check:prettier
+    oxlint:
+      glob: "*.{js,mjs,cjs,ts,jsx,tsx,astro}"
+      run: pnpm exec oxlint {staged_files}
+    oxfmt:
+      glob: "*.{js,mjs,cjs,ts,jsx,tsx,astro,json,css,md,yml,yaml}"
+      run: pnpm exec oxfmt --check {staged_files}
 
 commit-msg:
   commands:
     commitlint:
-      run: pnpm --no -- commitlint --edit .git/COMMIT_EDITMSG
+      run: pnpm exec commitlint --edit .git/COMMIT_EDITMSG

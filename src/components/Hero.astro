@@ -1,0 +1,164 @@
+---
+import ParticleArt from "@/components/ParticleArt.astro";
+
+const overview = [
+  {
+    no: "01",
+    title: "Works",
+    href: "#works",
+    text: "これまでに作ったもの。使った技術と一緒に。",
+  },
+  {
+    no: "02",
+    title: "Skills",
+    href: "#skills",
+    text: "TypeScript・React・Astro・Next.js・Figma ほか。",
+  },
+  {
+    no: "03",
+    title: "About",
+    href: "#about",
+    text: "プロフィールと、これまでの経歴。",
+  },
+];
+---
+
+<section class="container hero" aria-labelledby="hero-title">
+  <div class="intro">
+    <p class="role">Software Engineer — Tanimura Yuto</p>
+    <h1 id="hero-title" class="title">
+      Hello, I’m
+      <br />
+      10tera.
+    </h1>
+    <p class="lead">
+      10tera（Tanimura Yuto）のポートフォリオです。Web
+      アプリを軸に、ソフトウェアを幅広くつくっています。
+    </p>
+  </div>
+  <div class="art">
+    <ParticleArt />
+  </div>
+</section>
+
+<nav class="container" aria-label="セクション">
+  <ul class="overview">
+    {overview.map((item) => (
+      <li>
+        <a href={item.href} class="overview-item">
+          <span class="label">{item.no}</span>
+          <span class="overview-title">{item.title}</span>
+          <span class="overview-text">{item.text}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+    min-height: min(640px, calc(100svh - 260px));
+    padding-block: 24px 48px;
+  }
+
+  .intro {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 520px;
+  }
+
+  .role {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .title {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(48px, 7vw, 84px);
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+
+  .lead {
+    font-size: 17px;
+    line-height: 2;
+    color: var(--ink-soft);
+  }
+
+  .art {
+    justify-self: end;
+    width: 100%;
+    max-width: 620px;
+  }
+
+  .overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px;
+    border-top: 1px solid var(--line);
+    padding-block: 28px 64px;
+  }
+
+  .overview-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .overview-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .overview-text {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--muted);
+  }
+
+  .overview-item:hover .overview-title {
+    color: var(--accent);
+  }
+
+  /* タブレット以下：絵を上に、文章を下に重ねて縦に並べる */
+  @media (max-width: 960px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: auto;
+      gap: 16px;
+      padding-block: 0 40px;
+    }
+
+    .art {
+      order: -1;
+      justify-self: center;
+      max-width: 480px;
+    }
+
+    .intro {
+      gap: 24px;
+    }
+
+    .lead {
+      font-size: 16px;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .overview {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      padding-block: 24px 48px;
+    }
+  }
+</style>

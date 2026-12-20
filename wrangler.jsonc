@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "10tera-portfolio",
+  "compatibility_date": "2026-12-20",
+  // 静的サイトなので Worker のスクリプトは持たず、ビルド結果をそのまま配信する
+  "assets": {
+    "directory": "./dist",
+    // 存在しない URL には dist/404.html を 404 で返す
+    "not_found_handling": "404-page",
+  },
+}
