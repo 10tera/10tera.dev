@@ -1,0 +1,93 @@
+---
+import Section from "@/components/Section.astro";
+
+const groups = [
+  {
+    name: "Languages",
+    items: ["TypeScript", "JavaScript", "HTML", "CSS", "Python", "C#"],
+  },
+  {
+    name: "Frontend",
+    items: [
+      "React",
+      "Next.js",
+      "Astro",
+      "Vite",
+      "Emotion",
+      "Material UI",
+      "Electron",
+    ],
+  },
+  {
+    name: "Backend / Infra",
+    items: ["GraphQL", "MySQL", "Docker"],
+  },
+  {
+    name: "Design",
+    items: ["Figma"],
+  },
+];
+---
+
+<Section id="skills" no="02" title="Skills">
+  <dl class="groups">
+    {groups.map((group) => (
+      <div class="group">
+        <dt class="group-name">{group.name}</dt>
+        <dd class="group-items">
+          <ul class="tags">
+            {group.items.map((item) => (
+              <li class="tag">{item}</li>
+            ))}
+          </ul>
+        </dd>
+      </div>
+    ))}
+  </dl>
+</Section>
+
+<style>
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 48px;
+    margin: 0;
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .group-name {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  .group-items {
+    margin: 0;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    padding: 4px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 720px) {
+    .groups {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

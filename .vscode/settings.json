@@ -1,5 +1,8 @@
 {
-  "eslint.enable": true,
-  "prettier.enable": true,
-  "editor.defaultFormatter": "esbenp.prettier-vscode"
+  "oxc.enable": true,
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "editor.formatOnSave": true,
+  "[astro]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode"
+  }
 }

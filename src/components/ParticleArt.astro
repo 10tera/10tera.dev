@@ -1,0 +1,98 @@
+---
+/**
+ * 粒子で描く抽象画。配置はビルド時に固定のシード値から計算するので、
+ * 毎回同じ絵になり、クライアント側の JavaScript も不要。
+ */
+type Tone = "ink" | "accent" | "rust" | "ochre";
+
+interface Dot {
+  x: string;
+  y: string;
+  r: string;
+  tone: Tone;
+  opacity: string;
+}
+
+const SIZE = 620;
+
+// 線形合同法による擬似乱数（シード固定で再現性を持たせる）
+let seed = 20261220;
+const random = () => {
+  seed = (seed * 1664525 + 1013904223) % 4294967296;
+  return seed / 4294967296;
+};
+// Box-Muller 法で正規分布の乱数を作る
+const gauss = () =>
+  Math.sqrt(-2 * Math.log(random() + 1e-9)) * Math.cos(2 * Math.PI * random());
+
+const dots: Dot[] = [];
+
+// 流れる帯：曲線に沿って、中央ほど広がるように散らす
+for (let i = 0; i < 900; i++) {
+  const t = random();
+  const cx = 40 + 540 * t;
+  const cy = 330 + 150 * Math.sin(t * Math.PI * 1.6);
+  const spread = 14 + 70 * Math.sin(Math.PI * t);
+  const k = random();
+  dots.push({
+    x: (cx + gauss() * spread * 0.6).toFixed(1),
+    y: (cy + gauss() * spread).toFixed(1),
+    r: (0.7 + random() * 1.9).toFixed(2),
+    tone: k < 0.08 ? "rust" : k < 0.2 ? "accent" : "ink",
+    opacity: (0.35 + random() * 0.55).toFixed(2),
+  });
+}
+
+// 右上の光のかたまり
+for (let i = 0; i < 320; i++) {
+  dots.push({
+    x: (430 + gauss() * 42).toFixed(1),
+    y: (170 + gauss() * 42).toFixed(1),
+    r: (0.8 + random() * 2.2).toFixed(2),
+    tone: random() < 0.7 ? "accent" : "ochre",
+    opacity: (0.45 + random() * 0.5).toFixed(2),
+  });
+}
+---
+
+<svg
+  class="particle-art"
+  viewBox={`0 0 ${SIZE} ${SIZE}`}
+  aria-hidden="true"
+  focusable="false"
+>
+  {dots.map((dot) => (
+    <circle
+      class={dot.tone}
+      cx={dot.x}
+      cy={dot.y}
+      r={dot.r}
+      opacity={dot.opacity}
+    />
+  ))}
+</svg>
+
+<style>
+  .particle-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .ink {
+    fill: var(--ink);
+  }
+
+  .accent {
+    fill: var(--accent);
+  }
+
+  .rust {
+    fill: var(--rust);
+  }
+
+  .ochre {
+    fill: var(--ochre);
+  }
+</style>

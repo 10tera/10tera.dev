@@ -1,23 +1,33 @@
 ---
 import Layout from "@/layouts/Layout.astro";
-import Header from "@/components/Header/index.astro";
-import Links from "@/components/Home/Links/index.astro";
-import About from "@/components/Home/About/index.astro";
-import Skills from "@/components/Home/Skills/index.astro";
-import Works from "@/components/Home/Works/index.astro";
+import SiteHeader from "@/components/SiteHeader.astro";
+import Hero from "@/components/Hero.astro";
+import Works from "@/components/sections/Works.astro";
+import Skills from "@/components/sections/Skills.astro";
+import About from "@/components/sections/About.astro";
+import Links from "@/components/sections/Links.astro";
 ---
 
-<Layout title="Welcome to Astro.">
-  <Header />
-  <main
-    class="flex min-h-dvh flex-col items-center gap-24 bg-background px-12 py-16"
-  >
-    <h1 class="text-center text-5xl font-bold text-secondary-foreground">
-      Hello. I'm <span class="text-primary">10tera</span>
-    </h1>
-    <Links />
-    <About />
-    <Skills />
+<Layout>
+  <SiteHeader />
+  <main>
+    <Hero />
     <Works />
+    <Skills />
+    <About />
+    <Links />
   </main>
+  <footer class="container footer">
+    <small>© 2026 10tera</small>
+  </footer>
 </Layout>
+
+<style>
+  .footer {
+    padding-block: 32px 48px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+</style>
