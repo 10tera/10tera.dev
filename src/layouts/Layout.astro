@@ -4,12 +4,58 @@ import "@/styles/globals.css";
 interface Props {
   title?: string;
   description?: string;
+  /** 検索結果に出したくないページ（404 など）で true にする */
+  noindex?: boolean;
 }
 
+const SITE_NAME = "10tera.dev";
+const DEFAULT_TITLE = "10tera / Tanimura Yuto — Software Engineer";
+const DEFAULT_DESCRIPTION =
+  "Tanimura Yuto（10tera）のポートフォリオ。Web アプリを軸に、ソフトウェアを幅広くつくっています。作品、スキル、経歴、記事や登壇をまとめています。";
+
 const {
-  title = "10tera — Software Engineer",
-  description = "ソフトウェアエンジニア 10tera（Tanimura Yuto）のポートフォリオ",
+  title = DEFAULT_TITLE,
+  description = DEFAULT_DESCRIPTION,
+  noindex = false,
 } = Astro.props;
+
+const site = Astro.site ?? Astro.url;
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL("/og.png", site).href;
+
+const sameAs = [
+  "https://github.com/10tera",
+  "https://x.com/10tera1",
+  "https://zenn.dev/10tera",
+  "https://qiita.com/10tera",
+  "https://note.com/10tera",
+  "https://speakerdeck.com/10tera",
+];
+
+// 検索エンジン向けの構造化データ（人物とサイト）
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": new URL("/#person", site).href,
+      name: "Tanimura Yuto",
+      alternateName: "10tera",
+      jobTitle: "Software Engineer",
+      url: new URL("/", site).href,
+      image: ogImage,
+      sameAs,
+    },
+    {
+      "@type": "WebSite",
+      "@id": new URL("/#website", site).href,
+      name: SITE_NAME,
+      url: new URL("/", site).href,
+      inLanguage: "ja",
+      author: { "@id": new URL("/#person", site).href },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -17,18 +63,46 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content="Tanimura Yuto" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#f6f3ec" />
+    {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="ja_JP" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="粒子で描いた抽象画" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@10tera1" />
+    <meta name="twitter:creator" content="@10tera1" />
+
+    {!noindex && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(structuredData)}
+      />
+    )}
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500&family=JetBrains+Mono:wght@400&display=swap"
     />
-    <title>{title}</title>
   </head>
   <body>
     <slot />
