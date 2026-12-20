@@ -84,3 +84,22 @@ export const fetchOgp = async (url: string): Promise<Ogp> => {
     publishedAt: findPublishedAt(html, metas),
   };
 };
+
+/**
+ * 画像が実際に取得できるか確かめる。
+ * サムネイルはビルド時にダウンロードして最適化するので、取れない画像を渡すとビルドが止まる
+ */
+export const isImageAvailable = async (url: string) => {
+  try {
+    const res = await fetch(url, {
+      headers: { "user-agent": USER_AGENT },
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    await res.body?.cancel();
+    return (
+      res.ok && (res.headers.get("content-type") ?? "").startsWith("image/")
+    );
+  } catch {
+    return false;
+  }
+};
