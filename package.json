@@ -32,7 +32,8 @@
     "@types/node": "^26.6.12",
     "lefthook": "^1.7.15",
     "oxfmt": "^0.83.0",
-    "oxlint": "^1.98.0"
+    "oxlint": "^1.98.0",
+    "wrangler": "^4.176.0"
   },
   "packageManager": "pnpm@12.30.1"
 }
