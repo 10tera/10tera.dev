@@ -26,10 +26,20 @@ const works: Work[] = [
     url: "https://unlimit.games/",
   },
   {
-    title: "キャンペーンシステム",
-    category: "個人受託 / 広告代理店",
-    description: "設計から開発まで一人で担当。",
-    stack: ["React", "TypeScript", "Express", "MySQL"],
+    title: "graphql-fragment-argument-linter",
+    category: "個人開発 / GraphQL Code Generator プラグイン",
+    description:
+      "GraphQL の Fragment が使う変数の宣言と受け渡しを検証するプラグイン。渡し忘れや型の不一致があると、コード生成をエラーで止めます。",
+    stack: ["TypeScript", "GraphQL", "GraphQL Code Generator"],
+    url: "https://github.com/10tera/graphql-fragment-argument-linter",
+  },
+  {
+    title: "Hasura Console Assistant",
+    category: "個人開発 / Chrome 拡張機能",
+    description:
+      "Hasura Console での作業を助ける拡張機能。Relationships タブのテーブル名をリンクに変え、relationship 名を自動で提案します。",
+    stack: ["TypeScript", "React", "Vite"],
+    url: "https://github.com/10tera/hasura-console-assistant",
   },
   {
     title: "10tera.dev",
@@ -120,6 +130,8 @@ const works: Work[] = [
     font-size: clamp(20px, 2.4vw, 24px);
     font-weight: 700;
     line-height: 1.4;
+    /* 長い英字の名前が、狭い画面ではみ出さないようにする */
+    overflow-wrap: anywhere;
   }
 
   .work-link {
